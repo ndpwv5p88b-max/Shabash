@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5ede4">
+<title>Женский Шабаш · Вероника & Юсси</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5ede4;
+    --bg2: #ede0d4;
+    --gold: #9a4e18;
+    --gold-light: #7a3408;
+    --text: #1a0e08;
+    --text-muted: #5a3820;
+    --border: rgba(120,60,20,0.2);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+scroll-behavior: smooth;
+background-color: #f5ede4;
+color-scheme: light;
+}
+
+body {
+background: #f5ede4;
+background-color: #f5ede4;
+color: #1a0e08;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20px;
+line-height: 1.75;
+overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+display: flex;
+justify-content: center;
+gap: 40px;
+padding: 18px 40px;
+background: rgba(245,237,228,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+}
+
+nav a {
+font-family: ‘Cinzel’, serif;
+font-size: 10px;
+letter-spacing: 3px;
+color: #6a3818;
+text-decoration: none;
+text-transform: uppercase;
+transition: color 0.3s;
+}
+nav a:hover { color: var(–gold); }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 100px 40px 80px;
+position: relative;
+overflow: hidden;
+background-color: #f5ede4;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background:
+radial-gradient(ellipse at 50% 30%, rgba(160,80,30,0.08) 0%, transparent 60%),
+radial-gradient(ellipse at 20% 80%, rgba(160,80,30,0.06) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 70%, rgba(160,80,30,0.05) 0%, transparent 40%);
+}
+
+.hero-ornament {
+font-size: 11px;
+letter-spacing: 8px;
+color: var(–gold);
+margin-bottom: 32px;
+opacity: 0;
+animation: fadeUp 1s ease 0.2s forwards;
+}
+
+.hero-label {
+font-family: ‘Cinzel’, serif;
+font-size: 9px;
+letter-spacing: 6px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 16px;
+opacity: 0;
+animation: fadeUp 1s ease 0.4s forwards;
+}
+
+.hero-title {
+font-size: clamp(72px, 12vw, 120px);
+font-weight: 300;
+line-height: 0.85;
+color: #1a0e08;
+margin-bottom: 8px;
+opacity: 0;
+animation: fadeUp 1s ease 0.6s forwards;
+}
+
+.hero-title em {
+font-style: italic;
+color: var(–gold-light);
+}
+
+.hero-sub {
+font-size: 18px;
+font-style: italic;
+color: #5a3820;
+letter-spacing: 4px;
+margin-bottom: 48px;
+opacity: 0;
+animation: fadeUp 1s ease 0.8s forwards;
+}
+
+.hero-date-block {
+display: flex;
+gap: 48px;
+align-items: center;
+margin-bottom: 56px;
+opacity: 0;
+animation: fadeUp 1s ease 1s forwards;
+}
+
+.hero-date-item {
+text-align: center;
+}
+
+.hero-date-label {
+font-family: ‘Cinzel’, serif;
+font-size: 8px;
+letter-spacing: 4px;
+color: #5a3820;
+text-transform: uppercase;
+display: block;
+margin-bottom: 4px;
+}
+
+.hero-date-value {
+font-size: 20px;
+color: var(–gold-light);
+font-style: italic;
+}
+
+.hero-date-sep {
+width: 1px;
+height: 40px;
+background: var(–border);
+}
+
+.btn-primary {
+font-family: ‘Cinzel’, serif;
+font-size: 9px;
+letter-spacing: 5px;
+text-transform: uppercase;
+color: #1a0e08;
+background: var(–gold);
+border: none;
+padding: 16px 40px;
+cursor: pointer;
+text-decoration: none;
+display: inline-block;
+transition: all 0.3s;
+opacity: 0;
+animation: fadeUp 1s ease 1.2s forwards;
+}
+
+.btn-primary:hover {
+background: var(–gold-light);
+transform: translateY(-2px);
+}
+
+.scroll-hint {
+position: absolute;
+bottom: 32px;
+left: 50%;
+transform: translateX(-50%);
+font-family: ‘Cinzel’, serif;
+font-size: 8px;
+letter-spacing: 4px;
+color: #5a3820;
+text-transform: uppercase;
+animation: pulse 2s ease infinite;
+}
+
+/* ── ABOUT ── */
+.section {
+padding: 100px 40px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.section-label {
+font-family: ‘Cinzel’, serif;
+font-size: 9px;
+letter-spacing: 6px;
+color: var(–gold);
+text-transform: uppercase;
+text-align: center;
+margin-bottom: 20px;
+}
+
+.section-title {
+font-size: clamp(36px, 5vw, 56px);
+font-weight: 300;
+text-align: center;
+color: #1a0e08;
+margin-bottom: 16px;
+line-height: 1.1;
+}
+
+.section-title em { font-style: italic; color: var(–gold-light); }
+
+.divider-ornament {
+text-align: center;
+color: var(–gold);
+letter-spacing: 12px;
+font-size: 10px;
+margin: 24px 0 40px;
+}
+
+.about-text {
+font-size: 20px;
+line-height: 1.9;
+color: #1a0e08;
+text-align: center;
+max-width: 680px;
+margin: 0 auto 40px;
+}
+
+.about-text strong {
+color: #7a3408;
+font-weight: 600;
+}
+
+/* ── PROGRAM ── */
+.program-section {
+background: #ede0d4;
+background-color: #ede0d4;
+padding: 100px 40px;
+}
+
+.program-grid {
+max-width: 800px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+}
+
+.program-item {
+padding: 36px 32px;
+border: 1px solid var(–border);
+background: rgba(0,0,0,0.02);
+transition: background 0.3s;
+}
+
+.program-item:hover { background: rgba(120,60,20,0.06); }
+
+.program-icon {
+font-size: 24px;
+margin-bottom: 12px;
+display: block;
+}
+
+.program-name {
+font-family: ‘Cinzel’, serif;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.program-desc {
+font-size: 17px;
+color: #3a1e0e;
+font-style: italic;
+line-height: 1.7;
+}
+
+/* ── GALLERY ── */
+.gallery-section {
+padding: 100px 40px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 3px;
+margin-top: 48px;
+}
+
+.gallery-item {
+aspect-ratio: 3/4;
+overflow: hidden;
+position: relative;
+background: var(–bg2);
+cursor: pointer;
+}
+
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.6s ease;
+filter: sepia(20%) brightness(0.85);
+}
+
+.gallery-item:hover img {
+transform: scale(1.05);
+filter: sepia(10%) brightness(0.95);
+}
+
+.gallery-placeholder {
+width: 100%;
+height: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 12px;
+background: linear-gradient(135deg, #ede0d4 0%, #e5d4c4 100%);
+border: 1px dashed rgba(120,60,20,0.2);
+transition: border-color 0.3s;
+}
+
+.gallery-placeholder:hover { border-color: rgba(120,60,20,0.4); }
+
+.gallery-placeholder-icon {
+font-size: 28px;
+opacity: 0.3;
+}
+
+.gallery-placeholder-text {
+font-family: ‘Cinzel’, serif;
+font-size: 7px;
+letter-spacing: 3px;
+color: #5a3820;
+text-transform: uppercase;
+opacity: 0.5;
+}
+
+/* Lightbox */
+.lightbox {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(245,237,228,0.97);
+z-index: 200;
+align-items: center;
+justify-content: center;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img {
+max-width: 90vw;
+max-height: 90vh;
+object-fit: contain;
+}
+
+.lightbox-close {
+position: absolute;
+top: 24px; right: 32px;
+font-size: 32px;
+color: #5a3820;
+cursor: pointer;
+background: none;
+border: none;
+transition: color 0.3s;
+}
+.lightbox-close:hover { color: var(–gold); }
+
+/* ── INFO ── */
+.info-section {
+background: #ede0d4;
+background-color: #ede0d4;
+padding: 100px 40px;
+}
+
+.info-grid {
+max-width: 700px;
+margin: 48px auto 0;
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+.info-row {
+display: flex;
+align-items: flex-start;
+gap: 24px;
+padding: 24px 0;
+border-bottom: 1px solid var(–border);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-key {
+font-family: ‘Cinzel’, serif;
+font-size: 8px;
+letter-spacing: 4px;
+color: var(–gold);
+text-transform: uppercase;
+min-width: 80px;
+padding-top: 4px;
+}
+
+.info-val {
+font-size: 20px;
+color: #7a3408;
+font-style: italic;
+}
+
+.info-val small {
+display: block;
+font-size: 15px;
+color: #4a2810;
+font-style: normal;
+margin-top: 2px;
+}
+
+/* ── FUTURE EVENTS ── */
+.future-section {
+padding: 100px 40px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.events-list {
+margin-top: 48px;
+display: flex;
+flex-direction: column;
+gap: 2px;
+}
+
+.event-card {
+border: 1px solid var(–border);
+padding: 32px 36px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 24px;
+background: rgba(0,0,0,0.02);
+transition: background 0.3s;
+}
+
+.event-card:hover { background: rgba(120,60,20,0.06); }
+
+.event-card-placeholder {
+border: 1px dashed rgba(120,60,20,0.2);
+padding: 40px 36px;
+text-align: center;
+background: transparent;
+}
+
+.event-card-date {
+font-family: ‘Cinzel’, serif;
+font-size: 9px;
+letter-spacing: 3px;
+color: var(–gold);
+text-transform: uppercase;
+white-space: nowrap;
+}
+
+.event-card-info { flex: 1; }
+
+.event-card-title {
+font-size: 22px;
+color: var(–gold-light);
+font-style: italic;
+margin-bottom: 4px;
+}
+
+.event-card-desc {
+font-size: 16px;
+color: #4a2810;
+}
+
+.event-card-tag {
+font-family: ‘Cinzel’, serif;
+font-size: 8px;
+letter-spacing: 3px;
+color: #1a0e08;
+background: var(–gold);
+padding: 6px 14px;
+text-transform: uppercase;
+white-space: nowrap;
+}
+
+.event-placeholder-text {
+font-family: ‘Cinzel’, serif;
+font-size: 9px;
+letter-spacing: 4px;
+color: #5a3820;
+text-transform: uppercase;
+opacity: 0.5;
+}
+
+/* ── HOSTS ── */
+.hosts-section {
+background: #ede0d4;
+background-color: #ede0d4;
+padding: 100px 40px;
+}
+
+.hosts-grid {
+max-width: 700px;
+margin: 48px auto 0;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+}
+
+.host-card {
+padding: 40px 32px;
+border: 1px solid var(–border);
+text-align: center;
+background: rgba(0,0,0,0.02);
+}
+
+.host-avatar {
+width: 80px;
+height: 80px;
+border-radius: 50%;
+border: 1px solid var(–border);
+margin: 0 auto 20px;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 32px;
+background: rgba(120,60,20,0.06);
+}
+
+.host-name {
+font-family: ‘Cinzel’, serif;
+font-size: 11px;
+letter-spacing: 4px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.host-role {
+font-size: 17px;
+color: #4a2810;
+font-style: italic;
+}
+
+/* ── REGISTER ── */
+.register-section {
+padding: 120px 40px;
+text-align: center;
+position: relative;
+overflow: hidden;
+background-color: #f5ede4;
+}
+
+.register-section::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at 50% 50%, rgba(160,80,30,0.07) 0%, transparent 70%);
+}
+
+.register-title {
+font-size: clamp(36px, 5vw, 56px);
+font-weight: 300;
+color: #1a0e08;
+margin-bottom: 20px;
+position: relative;
+}
+
+.register-title em { font-style: italic; color: var(–gold-light); }
+
+.register-text {
+font-size: 20px;
+color: #4a2810;
+font-style: italic;
+margin-bottom: 48px;
+position: relative;
+}
+
+.register-note {
+margin-top: 20px;
+font-family: ‘Cinzel’, serif;
+font-size: 8px;
+letter-spacing: 4px;
+color: #5a3820;
+text-transform: uppercase;
+position: relative;
+}
+
+/* ── INFO CARDS ── */
+.info-cards {
+max-width: 780px;
+margin: 48px auto 0;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+.info-card {
+background: #f0e4d8;
+border: 1px solid rgba(120,60,20,0.15);
+padding: 32px 28px;
+text-align: center;
+transition: transform 0.3s, box-shadow 0.3s;
+position: relative;
+overflow: hidden;
+}
+
+.info-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 2px;
+background: linear-gradient(to right, transparent, rgba(154,78,24,0.4), transparent);
+}
+
+.info-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 8px 32px rgba(120,60,20,0.1);
+}
+
+.info-card-icon {
+font-size: 28px;
+margin-bottom: 14px;
+display: block;
+line-height: 1;
+}
+
+.info-card-label {
+font-family: ‘Cinzel’, serif;
+font-size: 8px;
+letter-spacing: 4px;
+color: #9a4e18;
+text-transform: uppercase;
+margin-bottom: 10px;
+}
+
+.info-card-val {
+font-size: 19px;
+color: #1a0e08;
+font-style: italic;
+line-height: 1.3;
+margin-bottom: 6px;
+}
+
+.info-card-sub {
+font-size: 13px;
+color: #6a3818;
+line-height: 1.5;
+}
+
+@media (max-width: 500px) {
+.info-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+.info-card { padding: 24px 16px; }
+.info-card-val { font-size: 16px; }
+.info-card-sub { font-size: 12px; }
+}
+
+/* ── FOOTER ── */
+footer {
+padding: 40px;
+text-align: center;
+border-top: 1px solid var(–border);
+background-color: #f5ede4;
+}
+
+footer p {
+font-size: 13px;
+color: #5a3820;
+font-style: italic;
+letter-spacing: 2px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 0.4; }
+50% { opacity: 1; }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(24px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+nav { gap: 14px; padding: 14px 16px; flex-wrap: wrap; justify-content: center; }
+nav a { font-size: 9px; letter-spacing: 2px; }
+.program-grid { grid-template-columns: 1fr; }
+.gallery-grid { grid-template-columns: repeat(2, 1fr); }
+.hosts-grid { grid-template-columns: 1fr; }
+.hero-date-block { gap: 16px; flex-wrap: wrap; justify-content: center; }
+.event-card { flex-direction: column; align-items: flex-start; }
+.section { padding: 60px 20px; }
+.program-section, .info-section, .hosts-section { padding: 60px 20px; }
+.gallery-section { padding: 60px 20px; }
+.future-section { padding: 60px 20px; }
+.register-section { padding: 80px 20px; }
+.hero { padding: 100px 20px 80px; }
+.about-text { font-size: 18px; }
+.program-item { padding: 28px 20px; }
+.info-row { gap: 16px; }
+.info-val { font-size: 17px; }
+.event-card { padding: 24px 20px; }
+.host-card { padding: 32px 20px; }
+body { font-size: 18px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#about">О вечере</a>
+  <a href="#program">Программа</a>
+  <a href="gallery.html">Баня</a>
+  <a href="#events">Встречи</a>
+  <a href="#register">Записаться</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div style="position:relative; z-index:1;">
+    <div class="hero-ornament">· · ✦ · ·</div>
+    <div class="hero-label">8 марта · Международный женский день</div>
+    <h1 class="hero-title">Женский<br><em>Шабаш</em></h1>
+    <p class="hero-sub">вечер в бане на дровах</p>
+    <div class="hero-date-block">
+      <div class="hero-date-item">
+        <span class="hero-date-label">Дата</span>
+        <span class="hero-date-value">13 марта</span>
+      </div>
+      <div class="hero-date-sep"></div>
+      <div class="hero-date-item">
+        <span class="hero-date-label">День</span>
+        <span class="hero-date-value">Пятница</span>
+      </div>
+      <div class="hero-date-sep"></div>
+      <div class="hero-date-item">
+        <span class="hero-date-label">Место</span>
+        <span class="hero-date-value">Юкки</span>
+      </div>
+    </div>
+    <a href="#register" class="btn-primary">Хочу на вечер</a>
+  </div>
+  <div class="scroll-hint">· прокрути вниз ·</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="section reveal">
+    <div class="section-label">О вечере</div>
+    <h2 class="section-title">Этот праздник —<br>про <em>женскую силу</em></h2>
+    <div class="divider-ornament">✦ · ✦ · ✦</div>
+    <p class="about-text">
+      Не только про цветы. Он про <strong>интуицию, тепло</strong> и ту особую энергию, которая рождается, когда женщины собираются вместе.
+    </p>
+    <p class="about-text">
+      В этот вечер мы будем париться, пить травяной чай, говорить о важном и создавать <strong>обережную куклу-мотанку</strong> — символ нового цикла, намерений и женской силы.
+    </p>
+    <p class="about-text" style="font-size:17px; color: #4a2810;">
+      Пятница 13 — древний женский день силы. Когда женщины собираются в круг, чтобы очиститься, согреться и встретить новый цикл пробуждения вместе с природой.
+    </p>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+
+<section id="program" class="program-section">
+  <div class="reveal">
+    <div class="section-label">Программа</div>
+    <h2 class="section-title" style="text-align:center;">Что <em>будет</em></h2>
+    <div class="divider-ornament">✦ · ✦ · ✦</div>
+  </div>
+  <div class="program-grid reveal">
+    <div class="program-item">
+      <span class="program-icon">♨️</span>
+      <div class="program-name">Баня на дровах</div>
+      <div class="program-desc">Настоящий жар, берёзовый веник, пар который очищает не только тело</div>
+    </div>
+    <div class="program-item">
+      <span class="program-icon">🌿</span>
+      <div class="program-name">Травяной чай</div>
+      <div class="program-desc">Тепло кружки, аромат трав, неспешные разговоры в кругу</div>
+    </div>
+    <div class="program-item">
+      <span class="program-icon">🔥</span>
+      <div class="program-name">Круг женщин</div>
+      <div class="program-desc">Разговоры о важном — без осуждения, в принятии и тепле</div>
+    </div>
+    <div class="program-item">
+      <span class="program-icon">✦</span>
+      <div class="program-name">Кукла-мотанка</div>
+      <div class="program-desc">Создаём обережную куклу — символ нового цикла и намерений на весну</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+  <div class="gallery-section">
+    <div class="reveal">
+      <div class="section-label">Пространство</div>
+      <h2 class="section-title" style="text-align:center;">Правильная <em>баня</em></h2>
+      <div class="divider-ornament">✦ · ✦ · ✦</div>
+      <p style="text-align:center; font-style:italic; color:#5a3820; font-size:17px; margin-bottom: 0;">Правильная баня №1 · Юкки</p>
+    </div>
+
+```
+<div style="text-align:center; margin-top: 48px;" class="reveal">
+  <a href="gallery.html" style="font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px; text-transform:uppercase; color:#f5ede4; background:#7a3808; padding:16px 40px; text-decoration:none; display:inline-block; transition:background 0.3s;">
+    Смотреть все фото
+  </a>
+</div>
+
+<div class="gallery-grid reveal">
+  <!-- Сюда добавь свои фото: замени gallery-placeholder на img -->
+  <!-- Пример: <div class="gallery-item"><img src="photo1.jpg" alt="Баня"></div> -->
+
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <div class="gallery-placeholder">
+      <span class="gallery-placeholder-icon">📷</span>
+      <span class="gallery-placeholder-text">Фото парной</span>
+    </div>
+  </div>
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <div class="gallery-placeholder">
+      <span class="gallery-placeholder-icon">📷</span>
+      <span class="gallery-placeholder-text">Фото парной</span>
+    </div>
+  </div>
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <div class="gallery-placeholder">
+      <span class="gallery-placeholder-icon">📷</span>
+      <span class="gallery-placeholder-text">Фото парной</span>
+    </div>
+  </div>
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <div class="gallery-placeholder">
+      <span class="gallery-placeholder-icon">📷</span>
+      <span class="gallery-placeholder-text">Интерьер</span>
+    </div>
+  </div>
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <div class="gallery-placeholder">
+      <span class="gallery-placeholder-icon">📷</span>
+      <span class="gallery-placeholder-text">Атмосфера</span>
+    </div>
+  </div>
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <div class="gallery-placeholder">
+      <span class="gallery-placeholder-icon">📷</span>
+      <span class="gallery-placeholder-text">Место</span>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- INFO -->
+
+<section id="info" class="info-section">
+  <div class="reveal">
+    <div class="section-label">Детали</div>
+    <h2 class="section-title" style="text-align:center;"><em>Где и когда</em></h2>
+    <div class="divider-ornament">✦ · ✦ · ✦</div>
+  </div>
+  <div class="info-cards reveal">
+
+```
+<div class="info-card">
+  <div class="info-card-icon">📅</div>
+  <div class="info-card-label">Дата</div>
+  <div class="info-card-val">Пятница, 13 марта</div>
+  <div class="info-card-sub">Древний женский день силы</div>
+</div>
+
+<div class="info-card">
+  <div class="info-card-icon">♨️</div>
+  <div class="info-card-label">Место</div>
+  <div class="info-card-val">Правильная баня №1</div>
+  <div class="info-card-sub">Юкки, Ленинградская область</div>
+</div>
+
+<div class="info-card">
+  <div class="info-card-icon">🌿</div>
+  <div class="info-card-label">Формат</div>
+  <div class="info-card-val">Камерный круг</div>
+  <div class="info-card-sub">До 11 женщин</div>
+</div>
+
+<div class="info-card">
+  <div class="info-card-icon">✦</div>
+  <div class="info-card-label">Ведущие</div>
+  <div class="info-card-val">Вероника и Юсси</div>
+  <div class="info-card-sub">Пармейстер и ведущая круга</div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FUTURE EVENTS -->
+
+<section id="events">
+  <div class="future-section">
+    <div class="reveal">
+      <div class="section-label">Расписание</div>
+      <h2 class="section-title" style="text-align:center;">Будущие <em>встречи</em></h2>
+      <div class="divider-ornament">✦ · ✦ · ✦</div>
+      <p style="text-align:center; font-style:italic; color:#5a3820; font-size:17px; margin-bottom:0;">Мы собираемся регулярно. Следи за анонсами.</p>
+    </div>
+
+```
+<div class="events-list reveal">
+  <!-- ТЕКУЩЕЕ СОБЫТИЕ -->
+  <div class="event-card">
+    <div class="event-card-date">13 марта</div>
+    <div class="event-card-info">
+      <div class="event-card-title">Женский Шабаш · 8 марта</div>
+      <div class="event-card-desc">Баня на дровах · Травяной чай · Кукла-мотанка · Юкки</div>
+    </div>
+    <a href="#register" class="event-card-tag">Записаться</a>
+  </div>
+
+  <!-- МЕСТА ПОД БУДУЩИЕ СОБЫТИЯ — просто скопируй блок выше и замени данные -->
+  <div class="event-card event-card-placeholder">
+    <div class="event-placeholder-text">· следующая встреча скоро ·</div>
+  </div>
+  <div class="event-card event-card-placeholder">
+    <div class="event-placeholder-text">· следите за анонсами ·</div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- HOSTS -->
+
+<section class="hosts-section">
+  <div class="reveal">
+    <div class="section-label">Ведущие</div>
+    <h2 class="section-title" style="text-align:center;">Кто <em>проводит</em></h2>
+    <div class="divider-ornament">✦ · ✦ · ✦</div>
+  </div>
+  <div class="hosts-grid reveal">
+    <div class="host-card">
+      <div class="host-avatar">🌿</div>
+      <div class="host-name">Вероника</div>
+      <div class="host-role">Ведущая женского круга</div>
+    </div>
+    <div class="host-card">
+      <div class="host-avatar">♨️</div>
+      <div class="host-name">Юсси</div>
+      <div class="host-role">Пармейстер</div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+
+<section id="register" class="register-section">
+  <div style="position:relative; z-index:1;">
+    <div class="section-label reveal">Запись</div>
+    <h2 class="register-title reveal">Если чувствуешь,<br>что тебе нужен <em>этот вечер</em></h2>
+    <p class="register-text reveal">Значит это приглашение именно для тебя</p>
+
+```
+<!-- СЮДА ВСТАВЬ ССЫЛКУ на Telegram / WhatsApp / форму -->
+<a href="https://t.me/ТВОЙ_ТЕЛЕГРАМ" class="btn-primary reveal" target="_blank">
+  Написать и записаться
+</a>
+
+<p class="register-note reveal">· количество мест ограничено · до 11 женщин ·</p>
+```
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>✦ &nbsp; Женский Шабаш · 2025 &nbsp; ✦</p>
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Lightbox
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    if (!img) return;
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
